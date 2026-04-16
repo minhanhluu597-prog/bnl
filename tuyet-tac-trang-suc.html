@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyệt Tác Trang Sức — L'Éclat Eternal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #D4AF37; --dark: #0A0A0A; --dark2: #151515; --cream: #FDFDFD; --gray: #888; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--dark); color: var(--cream); font-family: 'Cormorant Garamond', serif; line-height: 1.6; }
+        nav { padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.2); background: var(--dark); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 1.5rem; letter-spacing: 4px; color: var(--gold); text-decoration: none; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--cream); text-decoration: none; font-family: 'Josefin Sans'; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+        .header-box { padding: 8rem 2rem 4rem; text-align: center; }
+        .header-box h1 { font-size: 3.5rem; font-weight: 300; margin-bottom: 1rem; }
+        .header-box em { color: var(--gold); font-style: italic; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem 8rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; }
+        .item { background: var(--dark2); border: 1px solid rgba(212, 175, 55, 0.1); padding: 1.5rem; transition: all 0.5s ease; position: relative; overflow: hidden; }
+        .item:hover { border-color: var(--gold); transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .img-container { width: 100%; height: 350px; overflow: hidden; margin-bottom: 1.5rem; background: #111; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; filter: brightness(0.9); }
+        .item:hover img { transform: scale(1.08); filter: brightness(1); }
+        .item-info { text-align: center; }
+        .category { font-family: 'Josefin Sans'; font-size: 0.6rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+        .name { font-size: 1.6rem; font-weight: 400; margin-bottom: 0.5rem; letter-spacing: 1px; }
+        .price { font-family: 'Josefin Sans'; font-size: 0.9rem; color: var(--gray); }
+        footer { padding: 4rem; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.1); font-family: 'Josefin Sans'; font-size: 0.6rem; letter-spacing: 2px; color: var(--gray); }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="index.html" class="logo">L'Éclat</a>
+    <ul class="nav-links">
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="tuyet-tac-trang-suc.html" style="color: var(--gold);">Tuyệt Tác</a></li>
+        <li><a href="da-quy-theo-thang.html">Đá Quý</a></li>
+        <li><a href="che-tac.html">Chế Tác</a></li>
+        <li><a href="lien-he.html">Liên Hệ</a></li>
+    </ul>
+</nav>
+<div class="header-box">
+    <p style="font-family:'Josefin Sans'; font-size:0.7rem; letter-spacing:5px; margin-bottom:1rem;">COLLECTION 2026</p>
+    <h1>Tuyệt Tác <em>Độc Bản</em></h1>
+</div>
+<div class="container">
+    <div class="grid">
+        <div class="item">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800&auto=format&fit=crop" alt="Nhẫn kim cương">
+            </div>
+            <div class="item-info">
+                <span class="category">Engagement Rings</span>
+                <h3 class="name">Eternal Diamond</h3>
+                <p class="price">Từ 150,000,000 VND</p>
+            </div>
+        </div>
+        <div class="item">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=800&auto=format&fit=crop" alt="Vòng tay đính đá">
+            </div>
+            <div class="item-info">
+                <span class="category">Bracelets</span>
+                <h3 class="name">Emerald Garden</h3>
+                <p class="price">120,000,000 VND</p>
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    <p>© 2026 L'ÉCLAT ETERNAL • HAUTE JOAILLERIE • PARIS - HANOI</p>
+</footer>
+</body>
+</html>
