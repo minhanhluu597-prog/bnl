@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halo Bakery — Kawaii Japanese Sweets</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --pink-pastel: #FFD1DC;
+    --pink-dark: #FF8FB1;
+    --blue-pastel: #B2E2F2;
+    --yellow-pastel: #FFF9C4;
+    --white: #FFFFFF;
+    --text: #7A6E62;
+}
+*, *::before, *::after { 
+    margin: 0; padding: 0; box-sizing: border-box; 
+    cursor: url('https://cur.cursors-4u.net/symbols/sym-9/sym833.cur'), auto !important; 
+}
+
+body {
+    font-family: 'M PLUS Rounded 1c', 'Quicksand', sans-serif;
+    background-color: var(--pink-pastel);
+    background-image: 
+        url('https://i.pinimg.com/736x/4c/49/33/4c4933a05eb380a221856e4dd366b1ba.jpg'),
+        linear-gradient(rgba(255,255,255,.5) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,255,255,.5) 2px, transparent 2px);
+    background-size: 200px, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* Hiệu ứng cánh hoa anh đào */
+.sakura {
+    position: fixed; top: -10%; z-index: 9999;
+    user-select: none; pointer-events: none;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+nav {
+    position: fixed; top: 40px; left: 50%; transform: translateX(-50%);
+    width: 90%; background: rgba(255, 255, 255, 0.9);
+    padding: 0.8rem 2rem; border-radius: 50px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000; border: 4px solid var(--white);
+    box-shadow: 0 8px 15px rgba(255, 143, 177, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.logo { font-size: 1.8rem; font-weight: 700; color: var(--pink-dark); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.logo img { width: 40px; }
+
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--text); font-weight: 700; transition: 0.3s; cursor: pointer; }
+.nav-links a:hover { color: var(--pink-dark); transform: scale(1.1); }
+
+.hero {
+    padding: 180px 20px 60px; text-align: center;
+    background: url('image_e9bfdf.png') no-repeat center center;
+    background-size: cover; border-bottom: 8px solid var(--white);
+}
+.hero img { width: 220px; animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 40px; }
+
+.cake-card {
+    background: var(--white); border-radius: 40px; padding: 20px;
+    text-align: center; border: 6px solid var(--white);
+    box-shadow: 0 15px 0 var(--blue-pastel);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative; overflow: hidden;
+}
+
+.cake-card:hover { transform: scale(1.05) rotate(2deg); box-shadow: 0 20px 0 var(--yellow-pastel); }
+
+.cake-img-wrapper { border-radius: 30px; overflow: hidden; height: 260px; border: 4px dashed var(--pink-pastel); margin-bottom: 15px; }
+.cake-img { width: 100%; height: 100%; object-fit: cover; }
+
+.price-tag {
+    background: var(--yellow-pastel); color: #d4a017;
+    padding: 8px 20px; border-radius: 50px; font-weight: 700;
+    display: inline-block; margin: 10px 0; border: 2px solid #fff;
+}
+
+.add-btn {
+    width: 100%; background: var(--pink-dark); color: white;
+    border: none; padding: 15px; border-radius: 20px;
+    font-weight: 700; cursor: pointer; transition: 0.2s;
+    box-shadow: 0 5px 0 #e06a8d;
+}
+.add-btn:active { transform: translateY(4px); box-shadow: none; }
+
+.sub-section { display: none; background: rgba(255,255,255,0.9); padding: 50px; border-radius: 40px; border: 8px solid var(--blue-pastel); margin-top: 40px; }
+.active { display: block; animation: fadeIn 0.5s; }
+
+.cart-modal { position: fixed; inset: 0; background: rgba(255, 143, 177, 0.5); display: none; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(8px); }
+.cart-content { background: white; width: 90%; max-width: 450px; padding: 30px; border-radius: 40px; border: 10px solid var(--yellow-pastel); }
+
+footer { background: var(--white); padding: 40px; text-align: center; border-top-left-radius: 50% 20px; border-top-right-radius: 50% 20px; margin-top: 50px;}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="logo" onclick="showSection('home')">
+        <img src="https://i.pinimg.com/originals/f7/3d/27/f73d27687e83de826ace9a7f6aef5fb7.gif" alt="Donut">
+        HALO
+    </a>
+    <ul class="nav-links">
+        <li><a onclick="showSection('home')">Trang Chủ</a></li>
+        <li><a onclick="showSection('training')">Đào Tạo</a></li>
+        <li><a onclick="showSection('custom')">Bánh Đặt</a></li>
+        <li><a onclick="showSection('feedback')">Feedback</a></li>
+    </ul>
+    <button class="add-btn" style="width:auto; padding: 10px 25px" onclick="toggleCart()">🛒 <span id="cart-count">0</span></button>
+</nav>
+
+<section id="home" class="active">
+    <div class="hero">
+        <img src="https://i.pinimg.com/736x/75/78/82/7578820aba2d990deb75e86bd927a66b.jpg" alt="Mascot">
+        <h1 style="color:white; text-shadow: 4px 4px 0 var(--pink-dark); font-size: 4rem;">Halo Bakery</h1>
+        <div style="background:rgba(255,255,255,0.7); display:inline-block; padding: 5px 20px; border-radius: 20px; font-weight:700">いらっしゃいませ! (Chào mừng bạn!)</div>
+    </div>
+
+    <div class="container">
+        <div class="menu-grid">
+            <div class="cake-card">
+                <div class="cake-img-wrapper"><img src="cá.jpg" class="cake-img"></div>
+                <h3 class="cake-name">Taiyaki Kem Dâu</h3>
+                <p>Bánh cá nướng giòn rụm kẹp kem tươi và dâu tây nhúng chocolate.</p>
+                <span class="price-tag">49,000đ</span>
+                <button class="add-btn" onclick="addToCart('Taiyaki Kem Dâu', 49000)">Thêm vào giỏ ✨</button>
+            </div>
+
+            <div class="cake-card">
+                <div class="cake-img-wrapper"><img src="kemm.jpg" class="cake-img"></div>
+                <h3 class="cake-name">Parfait Thỏ & Gấu</h3>
+                <p>Ly kem đôi siêu dễ thương với tai bánh quy và topping kẹo sao.</p>
+                <span class="price-tag">89,000đ</span>
+                <button class="add-btn" onclick="addToCart('Parfait Thỏ & Gấu', 89000)">Thêm vào giỏ ✨</button>
+            </div>
+
+            <div class="cake-card">
+                <div class="cake-img-wrapper"><img src="kem.jpg" class="cake-img"></div>
+                <h3 class="cake-name">Parfait Hello Kitty</h3>
+                <p>Thế giới ngọt ngào với kem dâu và bánh quy Kitty chuẩn Nhật.</p>
+                <span class="price-tag">75,000đ</span>
+                <button class="add-btn" onclick="addToCart('Parfait Kitty', 75000)">Thêm vào giỏ ✨</button>
+            </div>
+
+            <div class="cake-card">
+                <div class="cake-img-wrapper"><img src="https://i.pinimg.com/736x/04/f8/e7/04f8e715e45e80b635cd4b4ef6c64f8c.jpg" class="cake-img"></div>
+                <h3 class="cake-name">Bánh Kem Thỏ Hồng</h3>
+                <p>Những lớp bánh bông xốp như mây cùng bơ thượng hạng.</p>
+                <span class="price-tag">55,000đ</span>
+                <button class="add-btn" onclick="addToCart('Bánh Kem Thỏ Hồng', 55000)">Thêm vào giỏ ✨</button>
+            </div>
+
+            <div class="cake-card">
+                <div class="cake-img-wrapper"><img src="https://i.pinimg.com/736x/fc/ba/32/fcba325fc90479c8f0f646b353e68793.jpg" class="cake-img"></div>
+                <h3 class="cake-name">Cupcake Dâu Tây</h3>
+                <p>Sự kết hợp hoàn hảo giữa trứng và sữa, tan chảy đầu lưỡi.</p>
+                <span class="price-tag">45,000đ</span>
+                <button class="add-btn" onclick="addToCart('Cupcake Dâu Tây', 45000)">Thêm vào giỏ ✨</button>
+            </div>
+
+            <div class="cake-card">
+                <div class="cake-img-wrapper"><img src="https://i.pinimg.com/736x/95/b9/eb/95b9ebf229189df7b1f013115eccd9fc.jpg" class="cake-img"></div>
+                <h3 class="cake-name">Donut Lấp Lánh</h3>
+                <p>Gấu nhỏ nhân Choco-Berry cho ngày thêm rực rỡ.</p>
+                <span class="price-tag">68,000đ</span>
+                <button class="add-btn" onclick="addToCart('Donut Lấp Lánh', 68000)">Thêm vào giỏ ✨</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="training" class="sub-section">
+    <div class="container">
+        <h2>👩‍🍳 Lớp Học Làm Bánh Kawaii</h2>
+        <p>Học viên sẽ được hướng dẫn tạo hình nhân vật từ bột và kem tươi.</p>
+    </div>
+</section>
+
+<section id="custom" class="sub-section">
+    <div class="container">
+        <h2>🎨 Bánh Đặt Riêng (Custom)</h2>
+        <p>Chúng mình biến ý tưởng của bạn thành những chiếc bánh có thật!</p>
+    </div>
+</section>
+
+<section id="feedback" class="sub-section">
+    <div class="container">
+        <h2>💖 Góc Feedback</h2>
+        <p>Những lời yêu thương từ khách hàng thân yêu.</p>
+    </div>
+</section>
+
+<div class="cart-modal" id="cartModal" onclick="closeCart(event)">
+    <div class="cart-content">
+        <h2 style="color:var(--pink-dark); text-align:center">Giỏ quà của bạn 🎀</h2>
+        <div id="cart-items" style="margin: 20px 0; max-height: 200px; overflow-y: auto;"></div>
+        <hr style="border: 1px dashed var(--pink-pastel)">
+        <div style="text-align: right; font-weight: bold; font-size: 1.4rem; margin-top: 10px;">
+            Tổng: <span id="cart-total" style="color:var(--pink-dark)">0</span>đ
+        </div>
+        <button class="add-btn" style="margin-top:20px" onclick="checkout()">Thanh toán ngay ✨</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Halo Bakery — Sweetest Place on Earth</p>
+</footer>
+
+<script>
+// Hiệu ứng Sakura
+function createSakura() {
+    const sakura = document.createElement('div');
+    sakura.className = 'sakura';
+    sakura.innerHTML = '🌸';
+    sakura.style.left = Math.random() * 100 + 'vw';
+    sakura.style.fontSize = Math.random() * 20 + 10 + 'px';
+    sakura.style.animationDuration = Math.random() * 3 + 2 + 's';
+    sakura.style.opacity = Math.random();
+    document.body.appendChild(sakura);
+    setTimeout(() => sakura.remove(), 5000);
+}
+setInterval(createSakura, 300);
+
+let cart = [];
+const audio = new Audio('https://www.soundjay.com/buttons/sounds/button-20.mp3');
+
+function showSection(id) {
+    audio.play();
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function addToCart(name, price) {
+    audio.play();
+    cart.push({name, price});
+    updateUI();
+}
+
+function updateUI() {
+    document.getElementById('cart-count').innerText = cart.length;
+    const itemsDiv = document.getElementById('cart-items');
+    itemsDiv.innerHTML = cart.map(i => `<div style="display:flex; justify-content:space-between; margin-bottom:10px"><span>🎀 ${i.name}</span><span>${i.price.toLocaleString()}đ</span></div>`).join('');
+    const total = cart.reduce((sum, i) => sum + i.price, 0);
+    document.getElementById('cart-total').innerText = total.toLocaleString();
+}
+
+function toggleCart() { 
+    audio.play(); 
+    const m = document.getElementById('cartModal'); 
+    m.style.display = (m.style.display === 'flex') ? 'none' : 'flex'; 
+}
+
+function closeCart(e) { if(e.target.id === 'cartModal') toggleCart(); }
+
+function checkout() { 
+    alert('🌸 Đơn hàng của bạn đã được gửi tới Halo Bakery!'); 
+    cart = []; 
+    updateUI(); 
+    toggleCart(); 
+}
+</script>
+</body>
+</html>
